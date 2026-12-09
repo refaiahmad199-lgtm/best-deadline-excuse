@@ -1,17 +1,21 @@
+"""One honest excuse, delivered without decorative fog."""
+
 import os
 
-# A sayable, confessional excuse for missing a deadline: the work was
-# done, the send was scheduled in an invented timezone. One sentence,
-# no trailing newline.
-LINE = "I finished on time, then scheduled the send for 9am in a timezone I invented during a nap — and my laptop believed me."
+EXCUSE = (
+    "I treated the deadline like a snooze button — professionally, "
+    "repeatedly, certain I'd wake up smarter."
+)
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE)
-    os.chmod(path, 0o644)
+
+def deliver() -> None:
+    root = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(root, exist_ok=True)
+    filename = os.path.join(root, "entry.txt")
+    with open(filename, "w", encoding="utf-8") as stream:
+        stream.write(EXCUSE)
+    os.chmod(filename, 0o644)
+
 
 if __name__ == "__main__":
-    main()
+    deliver()
